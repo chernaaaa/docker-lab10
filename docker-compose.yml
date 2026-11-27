@@ -1,0 +1,19 @@
+version: '3'
+services:
+  app1:
+    build: ./app1
+    volumes:
+      - ./storage:/templates:ro  # Здесь Flask ищет index.html.
+
+  app2:
+    build: ./app2
+    volumes:
+      - ./storage:/templates:ro
+
+  nginx:
+    build: ./nginx
+    ports:
+    - "127.0.0.1:443:443"
+    depends_on:
+      - app1
+      - app2
